@@ -1,0 +1,12 @@
+private/
+.gradle/
+build/
+local.properties
+*.jks
+*.p12
+.idea/
+release/
+*.keystore
+*.apk
+*.aab
+.env*

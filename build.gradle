@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' version '9.0.1' }
+android {
+    namespace = 'studio.slingwake.game'
+    compileSdk = 36
+    def ads = new Properties()
+    if(file('private/ads.properties').exists()) file('private/ads.properties').withInputStream { ads.load(it) }
+    def appId = ads.getProperty('appId', 'ca-app-pub-3940256099942544~3347511713')
+    def unit = ads.getProperty('rewardedId','ca-app-pub-3940256099942544/5224354917')
+    if(!(appId ==~ /ca-app-pub-[0-9]{16}~[0-9]{10}/) || !(unit ==~ /ca-app-pub-[0-9]{16}\/[0-9]{10}/) || appId.take(27)!=unit.take(27)) throw new GradleException('Check both AdMob IDs')
+    buildFeatures { buildConfig = true }
+    defaultConfig {
+        manifestPlaceholders = [adsApp:appId]
+        buildConfigField 'String','UNIT','"'+unit+'"'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '1.0'
+    }
+    buildTypes.debug.applicationIdSuffix = '.preview'
+    def keys = file('private/upload.properties')
+    if (keys.exists()) {
+        def props = new Properties()
+        keys.withInputStream { props.load(it) }
+        signingConfigs {
+            upload {
+                storeFile = file('private/upload.p12')
+                storePassword = props.getProperty('password')
+                keyAlias = 'upload'
+                keyPassword = props.getProperty('password')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.upload
+    }
+}
+
+tasks.register('validateBundle', JavaExec) {
+    dependsOn 'bundleRelease'
+    classpath = buildscript.configurations.classpath
+    mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
+    args 'validate', '--bundle=' + (project.findProperty('bundleFile') ?: 'build/outputs/bundle/release/Slingwake-release.aab')
+}
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

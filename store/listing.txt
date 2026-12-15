@@ -1,0 +1,21 @@
+Slingwake: Orbital Racing
+
+Short description
+Launch from orbit, chain perfect jumps and race a friend’s ghost in 45 seconds.
+
+Full description
+The next planet is right above you. Hold to slow your orbit, wait for the dotted line to turn green, then let go. Aim for gold to land a perfect jump. Do you play it safe or wait another turn for the bonus?
+
+DAILY SPRINT
+Everyone gets the same course for 45 seconds. Chase a practice pilot, race your best run and try for gold. The course changes at midnight UTC. Miss a jump and you respawn while the clock keeps ticking.
+
+CHALLENGE A FRIEND
+Share a replay code after a sprint. Your friend can paste it into Race a ghost to see your flight alongside theirs on exactly the same course. Race on your own schedule.
+
+ENDLESS FLIGHT
+Practice the first launch for free. Then keep the streak alive as your ship picks up speed. Perfect jumps refill more slow motion and build a score bonus. If a video is available, you can choose to watch it for one revive per flight. Starting a new run is always free.
+
+Unlock five ship colors through play. No account or purchase required. Flight and replay work offline. Video rewards require a network connection.
+
+Release notes
+Race the daily course, send a ghost challenge, or chase a personal best in Endless flight.
